@@ -442,6 +442,8 @@ def open_application(app):
 
     aliases = {
         "you tube": "youtube",
+        "yt": "youtube",
+        "youtube app": "youtube",
         "google chrome": "chrome",
         "visual studio code": "vscode",
         "vs code": "vscode",
