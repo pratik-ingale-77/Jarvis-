@@ -270,7 +270,7 @@ class JarvisArcReactor:
 
         c.create_text(
             280, 495,
-            text="ARC REACTOR ONLINE",
+            text="NEURAL CORE // ONLINE",
             fill="#38dfff",
             font=("Arial", 13, "bold"),
             tags="status"
@@ -278,21 +278,21 @@ class JarvisArcReactor:
 
         c.create_text(
             280, 520,
-            text="POWER CORE  //  STABLE",
+            text="AGENT ROUTER  //  READY",
             fill="#087da8",
             font=("Arial", 9),
         )
 
         c.create_text(
             280, 550,
-            text="VOICE INTERFACE ACTIVE",
+            text="ON-DEVICE SYSTEM  //  READY",
             fill="#13b8ed",
             font=("Arial", 9)
         )
 
         c.create_text(
             280, 585,
-            text="PRESS ESC TO CLOSE",
+            text="PRESS ESC TO DISMISS",
             fill="#315d73",
             font=("Arial", 8)
         )
@@ -381,6 +381,40 @@ class JarvisArcReactor:
                 outline="",
                 tags="animated"
             )
+
+        # Scanning HUD beam
+        self.scan_y += 2.4
+        if self.scan_y > 465:
+            self.scan_y = 112
+
+        c.create_line(
+            62, self.scan_y, 498, self.scan_y,
+            fill="#0b5270",
+            width=2,
+            tags="animated"
+        )
+        c.create_line(
+            190, self.scan_y, 370, self.scan_y,
+            fill="#4de5ff",
+            width=2,
+            tags="animated"
+        )
+
+        # Tiny live telemetry marks
+        c.create_text(
+            58, 465,
+            text="SYS 01",
+            fill="#087da8",
+            font=("Consolas", 7),
+            tags="animated"
+        )
+        c.create_text(
+            502, 465,
+            text="AI LINK",
+            fill="#087da8",
+            font=("Consolas", 7),
+            tags="animated"
+        )
 
         self.root.after(30, self.animate)
 

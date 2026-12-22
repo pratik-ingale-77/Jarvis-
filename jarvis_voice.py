@@ -7,10 +7,23 @@ import shutil
 import threading
 from urllib.parse import quote_plus
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load local settings before importing the memory module.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, ".env"))
+except ImportError:
+    pass
+
 import sounddevice as sd
 import speech_recognition as sr
 from vosk import Model, KaldiRecognizer
 from openai import OpenAI
+
+from jarvis_memory import save_turn, load_recent_turns, clear_memory
+from jarvis_agents import select_agent, agent_prompt, agent_name
+from jarvis_skills import describe_skills
 
 from pc_control import control_pc
 
@@ -29,8 +42,6 @@ from whatsapp_control import (
 # JARVIS CONFIGURATION
 # ==========================================
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
 MODEL_PATH = os.path.join(
     BASE_DIR,
     "vosk-model-small-en-us-0.15"
@@ -38,13 +49,13 @@ MODEL_PATH = os.path.join(
 
 LOG_PATH = os.path.join(BASE_DIR, "jarvis.log")
 
-LM_STUDIO_URL = "http://127.0.0.1:1234/v1"
-AI_MODEL = "qwen/qwen3-vl-4b"
+LM_STUDIO_URL = os.getenv("JARVIS_LM_STUDIO_URL", "http://127.0.0.1:1234/v1")
+AI_MODEL = os.getenv("JARVIS_MODEL", "qwen/qwen3-vl-4b")
 
 SAMPLE_RATE = 16000
 
 # Built-in AMD microphone (MME device 1; verified at 16 kHz)
-MIC_DEVICE = 1
+MIC_DEVICE = int(os.getenv("JARVIS_MIC_DEVICE", "1"))
 
 reactor_process = None
 speech_process = None
@@ -329,48 +340,52 @@ engine.stop()
 # ==========================================
 # LOCAL AI BRAIN - QWEN
 # ==========================================
+# LOCAL AI BRAIN - QWEN + MEMORY + AGENTS
+# ==========================================
+
+memory_loaded = False
+
 
 def ask_qwen(question):
 
-    conversation.append({
-        "role": "user",
-        "content": question
-    })
+    global memory_loaded
+
+    if not memory_loaded:
+        conversation.extend(load_recent_turns(limit=6))
+        memory_loaded = True
+
+    conversation.append({"role": "user", "content": question})
+    selected_agent = select_agent(question)
+
+    messages = [
+        conversation[0],
+        {
+            "role": "system",
+            "content": "Active specialist: " + agent_name(selected_agent) + ". " + agent_prompt(selected_agent)
+        }
+    ] + conversation[1:]
 
     try:
-
         response = client.chat.completions.create(
             model=AI_MODEL,
-            messages=conversation,
+            messages=messages,
             temperature=0.7,
-            max_tokens=500
+            max_tokens=700
         )
+        answer = response.choices[0].message.content or "I could not generate a response."
 
-        answer = response.choices[0].message.content
-
-        if not answer:
-
-            answer = "I could not generate a response."
-
-        conversation.append({
-            "role": "assistant",
-            "content": answer
-        })
+        conversation.append({"role": "assistant", "content": answer})
+        save_turn(question, answer)
 
         if len(conversation) > 13:
+            conversation[:] = [conversation[0]] + conversation[-12:]
 
-            conversation[:] = (
-                [conversation[0]] + conversation[-12:]
-            )
-
+        print("AGENT:", agent_name(selected_agent))
         print("AI:", answer)
-
         return answer
 
     except Exception as error:
-
         print("LM Studio error:", error)
-
         return (
             "I cannot connect to my local AI brain. "
             "Please check whether LM Studio is running "
@@ -666,6 +681,20 @@ def handle_laptop_command(text):
         "",
         1
     ).strip()
+
+    # BUILT-IN SKILL DIRECTORY AND LOCAL MEMORY CONTROLS
+
+    if command in {"what can you do", "list skills", "show skills", "show your systems"}:
+        speak(describe_skills())
+        return True
+
+    if command in {"clear jarvis memory", "clear my jarvis memory", "forget our conversation"}:
+        if clear_memory():
+            conversation[:] = [conversation[0]]
+            speak("Local conversation memory cleared.")
+        else:
+            speak("I could not clear the local memory database.")
+        return True
 
     # WHATSAPP WEB COMMANDS
 

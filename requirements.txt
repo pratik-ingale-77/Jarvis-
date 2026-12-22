@@ -1,0 +1,8 @@
+openai>=1.30.0
+sounddevice>=0.4.6
+SpeechRecognition>=3.10.0
+vosk>=0.3.45
+pyttsx3>=2.90
+pyautogui>=0.9.54
+playwright>=1.45.0
+python-dotenv>=1.0.1
