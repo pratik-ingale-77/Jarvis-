@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local speech models and personal runtime data
+vosk-model*/
+jarvis_memory.sqlite3
+jarvis_memory.sqlite3-shm
+jarvis_memory.sqlite3-wal
+jarvis.log
+jarvis_screenshot.png
+whatsapp_chrome_profile/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
