@@ -661,7 +661,8 @@ def search_website(command):
 
 def handle_laptop_command(text):
 
-    command = text.lower().strip()
+    raw_command = text.strip()
+    command = raw_command.lower()
 
     prefixes = [
         "jarvis ",
@@ -675,12 +676,16 @@ def handle_laptop_command(text):
         if command.startswith(prefix):
 
             command = command[len(prefix):].strip()
+            raw_command = raw_command[len(prefix):].strip()
 
     command = command.replace(
         "please ",
         "",
         1
     ).strip()
+
+    if raw_command.lower().startswith("please "):
+        raw_command = raw_command[len("please "):].strip()
 
     # BUILT-IN SKILL DIRECTORY AND LOCAL MEMORY CONTROLS
 
@@ -698,13 +703,17 @@ def handle_laptop_command(text):
 
     # WHATSAPP WEB COMMANDS
 
-    if command in {"open whatsapp", "open whatsapp web", "launch whatsapp", "whatsapp"}:
+    if command in {
+        "open whatsapp", "open whatsapp web", "launch whatsapp",
+        "open wp", "launch wp", "open whats app", "open whats app web",
+        "whatsapp", "wp"
+    }:
 
         speak(open_whatsapp())
 
         return True
 
-    message_request = parse_message_request(command)
+    message_request = parse_message_request(raw_command)
 
     if message_request:
 
@@ -908,7 +917,7 @@ def listen_to_google():
             language="en-IN"
         )
 
-        text = text.lower().strip()
+        text = text.strip()
 
         print("YOU:", text)
 
@@ -979,7 +988,9 @@ def main():
 
             # SLEEP COMMANDS
 
-            if any(command in text for command in [
+            text_lower = text.lower().strip()
+
+            if any(command in text_lower for command in [
                 "go to sleep",
                 "stop listening",
                 "goodbye jarvis"
@@ -998,7 +1009,7 @@ def main():
 
             # DEACTIVATION COMMANDS
 
-            if any(command in text for command in [
+            if any(command in text_lower for command in [
                 "exit jarvis",
                 "shutdown jarvis"
             ]):
@@ -1018,7 +1029,7 @@ def main():
 
             if has_pending_message():
 
-                confirmation = text.strip().lower()
+                confirmation = text.strip().lower().strip(" .,!?:;")
 
                 if confirmation in {"confirm", "yes", "send", "yes send", "send it", "go ahead"}:
 
