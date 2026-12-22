@@ -176,9 +176,11 @@ def parse_message_request(command):
     patterns = [
         r"^(?:send\s+)?(?:a\s+)?(?:whatsapp\s+)?message\s+to\s+(.+?)\s+saying\s+(.+)$",
         r"^(?:send\s+)?(?:a\s+)?message\s+(.+?)\s+saying\s+(.+)$",
+        r"^(?:send\s+)?(?:a\s+)?text\s+to\s+(.+?)\s+saying\s+(.+)$",
+        r"^send\s+whatsapp\s+to\s+(.+?)\s+saying\s+(.+)$",
+        r"^whatsapp\s+(.+?)\s+saying\s+(.+)$",
         r"^message\s+(.+?)\s+saying\s+(.+)$",
         r"^text\s+(.+?)\s+saying\s+(.+)$",
-        r"^send\s+whatsapp\s+to\s+(.+?)\s+saying\s+(.+)$",
     ]
 
     for pattern in patterns:
