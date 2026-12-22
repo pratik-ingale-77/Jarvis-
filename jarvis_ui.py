@@ -285,7 +285,7 @@ class JarvisArcReactor:
 
         c.create_text(
             280, 550,
-            text="LOCAL MEMORY  //  ENABLED",
+            text="ON-DEVICE SYSTEM  //  READY",
             fill="#13b8ed",
             font=("Arial", 9)
         )
