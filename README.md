@@ -12,8 +12,9 @@ This project takes architectural inspiration from [OpenJarvis](https://github.co
 - **Specialist modes:** automatic routing between Core, Code, Study, and Mission Planner prompts.
 - **Local memory:** recent conversations can persist in a SQLite database on this PC.
 - **Desktop skills:** open supported applications, control volume, take screenshots, lock the PC, and open websites.
-- **Web shortcuts:** Google and YouTube searches.
-- **WhatsApp:** prepares a message for a selected contact and requires a separate spoken confirmation before submitting it.
+- **Web shortcuts:** open YouTube and Google, and search YouTube or Google by voice.
+- **WhatsApp:** open WhatsApp Web by voice, find a contact, prepare a message, and require a separate spoken confirmation before submitting it.
+- **Natural voice phrases:** supports shortcuts such as "open WP", "open YouTube", "search YouTube for [topic]", "text [contact] saying [message]", and "send a text to [contact] saying [message]".
 - **Arc Reactor:** animated Tkinter desktop interface.
 
 ## Project layout
