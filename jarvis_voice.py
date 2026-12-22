@@ -26,6 +26,7 @@ from jarvis_agents import select_agent, agent_prompt, agent_name
 from jarvis_skills import describe_skills
 
 from pc_control import control_pc
+from chrome_control import open_chrome, open_chrome_url, handle_chrome_command
 
 from whatsapp_control import (
     open_whatsapp,
@@ -419,17 +420,12 @@ def get_chrome_path():
 
 def open_in_chrome(url):
 
-    chrome = get_chrome_path()
-
-    if chrome:
-
-        subprocess.Popen([chrome, url])
-
-        return True
-
-    speak("Google Chrome was not found.")
-
-    return False
+    try:
+        return open_chrome_url(url)
+    except Exception as error:
+        print("Chrome launch error:", error)
+        speak("I could not open that page in your Chrome profile.")
+        return False
 
 
 # ==========================================
@@ -468,9 +464,8 @@ def open_application(app):
 
         if chrome:
 
-            subprocess.Popen([chrome])
-
-            speak("Opening Google Chrome.")
+            if open_chrome():
+                speak("Opening your Google Chrome profile.")
 
         else:
 
@@ -723,6 +718,9 @@ def handle_laptop_command(text):
 
         speak(prepare_message(contact, message))
 
+        return True
+
+    if handle_chrome_command(command):
         return True
 
     if search_website(command):
