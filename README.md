@@ -32,11 +32,12 @@ This project takes architectural inspiration from [OpenJarvis](https://github.co
 ## Setup overview
 
 1. Install Python 3.10 or newer.
-2. Install the Python packages used by the project: `openai`, `sounddevice`, `SpeechRecognition`, `vosk`, `pyttsx3`, `pyautogui`, and `playwright`. Install any system dependencies required by those packages.
+2. Install the project packages with `python -m pip install -r requirements.txt`.
 3. Download and extract the Vosk English model folder named `vosk-model-small-en-us-0.15` into this project directory.
 4. Install LM Studio, load a compatible model, and start its local server at `http://127.0.0.1:1234/v1`.
 5. Install Playwright's browser support if you plan to use WhatsApp: `python -m playwright install`.
-6. Run `python jarvis_voice.py`.
+6. Copy `.env.example` to `.env` and adjust settings if needed.
+7. Run `python jarvis_voice.py`.
 
 The project is currently Windows-oriented because the voice output uses SAPI5 and desktop actions use Windows applications and shortcuts.
 
