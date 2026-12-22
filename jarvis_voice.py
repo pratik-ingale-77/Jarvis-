@@ -720,7 +720,10 @@ def handle_laptop_command(text):
 
         return True
 
-    if handle_chrome_command(command):
+    chrome_result = handle_chrome_command(command)
+    if chrome_result:
+        if isinstance(chrome_result, str):
+            speak(chrome_result)
         return True
 
     if search_website(command):
