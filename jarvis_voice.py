@@ -7,6 +7,15 @@ import shutil
 import threading
 from urllib.parse import quote_plus
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load local settings before importing the memory module.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, ".env"))
+except ImportError:
+    pass
+
 import sounddevice as sd
 import speech_recognition as sr
 from vosk import Model, KaldiRecognizer
