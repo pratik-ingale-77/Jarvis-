@@ -42,16 +42,6 @@ from whatsapp_control import (
 # JARVIS CONFIGURATION
 # ==========================================
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Optional .env support. JARVIS works without python-dotenv if variables
-# are configured directly in the shell.
-try:
-    from dotenv import load_dotenv
-    load_dotenv(os.path.join(BASE_DIR, ".env"))
-except ImportError:
-    pass
-
 MODEL_PATH = os.path.join(
     BASE_DIR,
     "vosk-model-small-en-us-0.15"
