@@ -42,13 +42,13 @@ MODEL_PATH = os.path.join(
 
 LOG_PATH = os.path.join(BASE_DIR, "jarvis.log")
 
-LM_STUDIO_URL = "http://127.0.0.1:1234/v1"
-AI_MODEL = "qwen/qwen3-vl-4b"
+LM_STUDIO_URL = os.getenv("JARVIS_LM_STUDIO_URL", "http://127.0.0.1:1234/v1")
+AI_MODEL = os.getenv("JARVIS_MODEL", "qwen/qwen3-vl-4b")
 
 SAMPLE_RATE = 16000
 
 # Built-in AMD microphone (MME device 1; verified at 16 kHz)
-MIC_DEVICE = 1
+MIC_DEVICE = int(os.getenv("JARVIS_MIC_DEVICE", "1"))
 
 reactor_process = None
 speech_process = None
